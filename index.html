@@ -1,0 +1,217 @@
+
+    
+</body>
+</html>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabaad Se Kamaal</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f0f7f0;
+        scroll-behavior: smooth;
+    }
+
+    header {
+        background: linear-gradient(45deg, #2e8b57, #3cb371);
+        color: white;
+        text-align: center;
+        padding: 30px;
+        animation: slideDown 1.5s;
+    }
+
+    @keyframes slideDown {
+        from { transform: translateY(-100px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    nav {
+        background: #1f6f43;
+        text-align: center;
+        padding: 10px;
+        position: sticky;
+        top: 0;
+    }
+
+    nav a {
+        color: white;
+        margin: 15px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        color: yellow;
+    }
+
+    section {
+        padding: 30px;
+        margin: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease;
+    }
+
+    section.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h2 {
+        color: #2e8b57;
+    }
+
+    .gallery {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .card {
+        width: 250px;
+        background: #e8f5e9;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: scale(1.1);
+    }
+
+    .card img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    footer {
+        background: #2e8b57;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #2e8b57;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #1f6f43;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌍 Kabaad Se Kamaal</h1>
+    <p>Turning Waste into Something Wonderful</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#ideas">Ideas</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#message">Message</a>
+</nav>
+
+<section id="about">
+    <h2>About</h2>
+    <p>
+        <strong>Kabaad Se Kamaal</strong> means creating useful and beautiful
+        items from waste materials. It helps reduce pollution, saves resources,
+        and encourages creativity.
+    </p>
+</section>
+
+<section id="ideas">
+    <h2>Creative Ideas</h2>
+
+    <div class="gallery">
+        <div class="card">
+            <img src="https://i.imgur.com/5M0ZJpN.jpg" alt="Bottle Pot">
+            <h3>Bottle Flower Pot</h3>
+            <p>Plastic bottles reused as pots.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://i.imgur.com/dnQnN0n.jpg" alt="CD Decor">
+            <h3>CD Wall Decor</h3>
+            <p>Old CDs turned into art.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://i.imgur.com/3VZPz7H.jpg" alt="Tin Pen Stand">
+            <h3>Pen Stand</h3>
+            <p>Made from tin cans.</p>
+        </div>
+    </div>
+</section>
+
+<section id="benefits">
+    <h2>Benefits</h2>
+    <ul>
+        <li>🌱 Reduces waste</li>
+        <li>💰 Saves money</li>
+        <li>🎨 Boosts creativity</li>
+        <li>🌍 Protects environment</li>
+        <li>♻ Promotes recycling</li>
+    </ul>
+</section>
+
+<section id="message">
+    <h2>Environmental Message</h2>
+    <p id="quote">Click the button to see a message 🌿</p>
+    <button onclick="changeMessage()">Show Message</button>
+</section>
+
+<footer>
+    <p>© 2025 Kabaad Se Kamaal | School Project</p>
+</footer>
+
+<script>
+    // Scroll animation
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+        sections.forEach(section => {
+            const position = section.getBoundingClientRect().top;
+            if (position < window.innerHeight - 100) {
+                section.classList.add("show");
+            }
+        });
+    });
+
+    // Message changer
+    const messages = [
+        "Reuse today for a better tomorrow 🌍",
+        "Waste is only waste if we waste it ♻",
+        "Be creative, be eco-friendly 🌱",
+        "Turn trash into treasure 💡"
+    ];
+
+    function changeMessage() {
+        const random = Math.floor(Math.random() * messages.length);
+        document.getElementById("quote").innerText = messages[random];
+    }
+</script>
+
+</body>
+</html>
